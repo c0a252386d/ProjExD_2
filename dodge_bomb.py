@@ -49,6 +49,9 @@ def main():
             if event.type == pg.QUIT: 
                 return
 
+        if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾の衝突判定
+            print("ゲームオーバー")
+            return  # ゲームオーバーの意味でmain関数から出る
         
         screen.blit(bg_img, [0, 0]) 
 
