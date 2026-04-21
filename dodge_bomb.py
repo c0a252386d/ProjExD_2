@@ -44,6 +44,24 @@ def main():
 
     clock = pg.time.Clock()
     tmr = 0
+
+    def gameover(screen: pg.Surface) -> None :
+        back_img = pg.Surface((WIDTH, HEIGHT))
+        pg.draw.rect(back_img, (0, 0, 0),pg.Rect(0, 0, WIDTH, HEIGHT))
+        back_img.set_alpha(200)
+
+        fonto = pg.font.Font(None, 150)
+
+        gameover_img = pg.image.load("fig/8.png") 
+        back_img.blit(gameover_img, (WIDTH//2-350, HEIGHT//2-50))
+        back_img.blit(gameover_img, (WIDTH//2+350, HEIGHT//2-50))
+
+        txt = fonto.render("GAME OVER", True, (255, 255, 255))
+        back_img.blit(txt, (WIDTH//2-300, HEIGHT//2-50))
+        screen.blit(back_img, (0, 0))
+        pg.display.update()
+        pg.time.wait(5000)
+
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: 
@@ -51,6 +69,7 @@ def main():
 
         if kk_rct.colliderect(bb_rct):  # こうかとんと爆弾の衝突判定
             print("ゲームオーバー")
+            gameover(screen)
             return  # ゲームオーバーの意味でmain関数から出る
         
         screen.blit(bg_img, [0, 0]) 
